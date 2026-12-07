@@ -31,7 +31,7 @@ Supported generic API for downstream mods.
   - `GuiSprite`, `GuiSprites`
 - `api.widget`
   - reusable widgets such as `GuiBackgroundWidget`, `GuiSpriteWidget`, `GuiTextWidget`, `IconButtonWidget`, separators, and slot helpers
-  - shared widgets: `IconToggleButtonWidget`, `ScrollListWidget` (+ `ListEntryRenderer`), `ProgressBarWidget`, `WrappedTextWidget`, `TooltipAreaWidget`, `ItemIconWidget`, and the `ToggleSwitch` helper
+  - shared widgets: `IconToggleButtonWidget`, `ScrollListWidget` (+ `ListEntryRenderer`), `ProgressBarWidget`, `WrappedTextWidget`, `LabelWidget`, `TooltipAreaWidget`, `ItemIconWidget`, and the `ToggleSwitch` helper
   - `api.widget.tab`: `TabButtonWidget`, `TabBar`, `TabIcon`
 
 ### `com.klikli_dev.codedefinedgui.premade.filter.*`

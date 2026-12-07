@@ -69,6 +69,7 @@ Code Defined GUI is now documented as a layout-driven GUI framework.
 - `api.widget.ScrollListWidget` with `ListEntryRenderer` - a virtualised, smooth-scrolling list
 - `api.widget.ProgressBarWidget` - a bar filled from a supplied fraction
 - `api.widget.WrappedTextWidget` - word-wrapped text with an optional line limit
+- `api.widget.LabelWidget` - text in a box with an optional background sprite, aligned horizontally and vertically (e.g. a centred title)
 - `api.widget.TooltipAreaWidget` - an invisible area that shows a tooltip
 - `api.widget.ItemIconWidget` - an item icon at any size
 - `api.widget.ToggleSwitch` - a static helper that draws an on/off switch, e.g. in a list row

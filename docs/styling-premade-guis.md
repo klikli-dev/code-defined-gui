@@ -58,6 +58,7 @@ Common properties live in `GuiStyleProperties`, for example:
 - `OFF_SPRITE`
 - `TEXT_COLOR`
 - `COLOR`
+- `SHADOW`
 
 ## Shared widget parts
 
@@ -72,6 +73,7 @@ which has no values, so the widget draws its built-in CDG look.
 - `BuiltinGuiParts.LIST_SCROLLBAR`: `SPRITE` (track), `HANDLE_SPRITE`, `HANDLE_HOVER_SPRITE`
 - `BuiltinGuiParts.PROGRESS_BAR`: `SPRITE` (background), `FILL_SPRITE`
 - `BuiltinGuiParts.TEXT`: `TEXT_COLOR`
+- `BuiltinGuiParts.LABEL`: `SPRITE` (background), `TEXT_COLOR`, `SHADOW`
 
 Example, styling a tab rail and a progress bar of a downstream mod:
 

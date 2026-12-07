@@ -19,6 +19,7 @@ public final class GuiStyleProperties {
     public static final GuiStyleProperty<Integer> TEXT_COLOR = property("text_color");
     public static final GuiStyleProperty<Integer> COLOR = property("color");
     public static final GuiStyleProperty<Integer> DISABLED_TINT = property("disabled_tint");
+    public static final GuiStyleProperty<Boolean> SHADOW = property("shadow");
 
     private GuiStyleProperties() {
     }

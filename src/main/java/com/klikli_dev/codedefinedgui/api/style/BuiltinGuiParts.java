@@ -52,6 +52,11 @@ public final class BuiltinGuiParts {
      */
     public static final GuiPartKey TEXT = key("widget/text");
 
+    /**
+     * Box of a {@link com.klikli_dev.codedefinedgui.api.widget.LabelWidget}, e.g. a title: SPRITE (background), TEXT_COLOR, SHADOW.
+     */
+    public static final GuiPartKey LABEL = key("widget/label");
+
     private BuiltinGuiParts() {
     }
 
