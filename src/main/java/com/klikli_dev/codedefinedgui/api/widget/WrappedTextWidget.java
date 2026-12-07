@@ -95,7 +95,7 @@ public class WrappedTextWidget extends AbstractWidget {
         Component current = this.text.get();
         if (!Objects.equals(current, this.wrappedFor)) {
             this.wrappedFor = current;
-            this.lines = this.wrap(font, current);
+            this.lines = wrap(font, current, this.getWidth(), this.maxLines);
             this.setHeight(Math.max(1, this.lines.size()) * LINE_HEIGHT);
         }
 
@@ -111,20 +111,23 @@ public class WrappedTextWidget extends AbstractWidget {
     protected void updateWidgetNarration(NarrationElementOutput output) {
     }
 
-    private List<FormattedCharSequence> wrap(Font font, Component current) {
-        List<FormattedText> parts = font.getSplitter().splitLines(current, this.getWidth(), Style.EMPTY);
-        if (parts.size() <= this.maxLines) {
-            return font.split(current, this.getWidth());
+    /**
+     * Wraps the text at the width, and cuts it to the line limit with an ellipsis. Shared with {@link LabelWidget}.
+     */
+    static List<FormattedCharSequence> wrap(Font font, Component current, int width, int maxLines) {
+        List<FormattedText> parts = font.getSplitter().splitLines(current, width, Style.EMPTY);
+        if (parts.size() <= maxLines) {
+            return font.split(current, width);
         }
 
         List<FormattedCharSequence> result = new ArrayList<>();
-        for (int i = 0; i < this.maxLines - 1; i++) {
-            result.add(font.split(parts.get(i), this.getWidth()).getFirst());
+        for (int i = 0; i < maxLines - 1; i++) {
+            result.add(font.split(parts.get(i), width).getFirst());
         }
 
-        String last = parts.get(this.maxLines - 1).getString();
+        String last = parts.get(maxLines - 1).getString();
         int ellipsisWidth = font.width(ELLIPSIS);
-        result.add(font.split(Component.literal(font.plainSubstrByWidth(last, this.getWidth() - ellipsisWidth) + ELLIPSIS), this.getWidth()).getFirst());
+        result.add(font.split(Component.literal(font.plainSubstrByWidth(last, width - ellipsisWidth) + ELLIPSIS), width).getFirst());
         return result;
     }
 }
