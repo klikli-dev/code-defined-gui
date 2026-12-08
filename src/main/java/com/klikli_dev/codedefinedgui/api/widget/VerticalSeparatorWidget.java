@@ -30,7 +30,7 @@ public class VerticalSeparatorWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphicsExtractor) {
         int left = this.getX();
         int top = this.getY();
         int bottom = top + this.getHeight();

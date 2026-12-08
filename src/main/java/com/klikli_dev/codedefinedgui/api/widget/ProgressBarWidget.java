@@ -13,7 +13,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.function.DoubleSupplier;
 
@@ -47,7 +46,7 @@ public class ProgressBarWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         GuiSprite background = this.style.get(BuiltinGuiParts.PROGRESS_BAR, GuiStyleProperties.SPRITE, GuiSprites.PROGRESS_BAR_BACKGROUND);
         background.extractRenderState(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight());
 
@@ -55,7 +54,7 @@ public class ProgressBarWidget extends AbstractWidget {
         GuiSprite fill = this.style.get(BuiltinGuiParts.PROGRESS_BAR, GuiStyleProperties.FILL_SPRITE, GuiSprites.PROGRESS_BAR_FILL);
         int innerWidth = Math.min(this.getWidth() - 2, fill.width());
         int innerHeight = Math.min(this.getHeight() - 2, fill.height());
-        int filled = Mth.clamp(Math.round(innerWidth * (float) this.fraction.getAsDouble()), 0, innerWidth);
+        int filled = Math.clamp(Math.round(innerWidth * (float) this.fraction.getAsDouble()), 0, innerWidth);
         if (filled > 0) {
             fill.extractRenderState(graphics, fill.width(), fill.height(), 0, 0, this.getX() + 1, this.getY() + 1, filled, innerHeight);
         }

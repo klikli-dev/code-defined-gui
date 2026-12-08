@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
@@ -67,7 +68,7 @@ public class FluidContentsAttributeType implements ItemAttributeType {
     public Component describe(CustomData payload, HolderLookup.Provider registries, boolean inverted) {
         Identifier id = Identifier.tryParse(AttributePayloads.getString(payload, "id"));
         Fluid fluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.getOptional(id).orElse(Fluids.EMPTY);
-        Component base = Component.translatable(FilterTranslationKeys.Attribute.HAS_FLUID, fluid.getFluidType().getDescription());
+        Component base = Component.translatable(FilterTranslationKeys.Attribute.HAS_FLUID, new FluidStack(fluid, 1).getHoverName());
         return inverted ? Component.translatable(FilterTranslationKeys.Attribute.INVERTED, base) : base;
     }
 

@@ -43,7 +43,7 @@ public class GuiSpriteWidget extends AbstractWidget implements GuiSyncable {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphicsExtractor) {
         this.sprite.get().extractRenderState(guiGraphicsExtractor, this.getX(), this.getY(), this.getWidth(), this.getHeight());
     }
 

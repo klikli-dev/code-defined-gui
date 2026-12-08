@@ -20,14 +20,14 @@ public final class PlayerInventoryMenuBinder {
                     int slot = col + row * 9 + 9;
                     String nodeId = "slot_" + (row * 9 + col);
                     LayoutNodeView node = row == 0 && col == 0 ? ctx.node() : ctx.node(nodeId);
-                    host.addLayoutSlot(new Slot(inventory, slot, node.x(), node.y()), BuiltinLayoutSlotRoles.PLAYER_MAIN, BuiltinGuiParts.PLAYER_SLOT, "player_inventory.main." + nodeId);
+                    host.addLayoutSlot(new Slot(inventory, slot, node.x(), node.y(), Slot.Section.INVENTORY), BuiltinLayoutSlotRoles.PLAYER_MAIN, BuiltinGuiParts.PLAYER_SLOT, "player_inventory.main." + nodeId);
                 }
             }
 
             for (int col = 0; col < 9; col++) {
                 String nodeId = "hotbar.slot_" + col;
                 LayoutNodeView node = ctx.node(nodeId);
-                host.addLayoutSlot(new Slot(inventory, col, node.x(), node.y()), BuiltinLayoutSlotRoles.PLAYER_HOTBAR, BuiltinGuiParts.PLAYER_SLOT, "player_inventory." + nodeId);
+                host.addLayoutSlot(new Slot(inventory, col, node.x(), node.y(), Slot.Section.HOTBAR), BuiltinLayoutSlotRoles.PLAYER_HOTBAR, BuiltinGuiParts.PLAYER_SLOT, "player_inventory." + nodeId);
             }
         });
     }

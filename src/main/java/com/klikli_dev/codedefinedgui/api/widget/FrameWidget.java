@@ -53,7 +53,7 @@ public class FrameWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphicsExtractor) {
         int left = this.getX();
         int top = this.getY();
         int right = left + this.getWidth();

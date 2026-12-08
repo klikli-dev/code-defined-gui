@@ -134,15 +134,15 @@ public class ScrollListWidget<T> extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         int left = this.getX();
         int top = this.getY();
         int right = left + this.getWidth();
         int bottom = top + this.getHeight();
         int rowsRight = right - SCROLLBAR_WIDTH - SCROLLBAR_GAP;
 
-        int scroll = Math.round(Mth.lerp(partialTick, this.previousOffset, this.offset));
-        int hoveredIndex = this.isHovered() && mouseX < rowsRight ? this.rowIndexAt(mouseY) : -1;
+        int scroll = Math.round(Mth.lerp(graphics.partialTicks(), this.previousOffset, this.offset));
+        int hoveredIndex = this.isHovered() && graphics.mouseX() < rowsRight ? this.rowIndexAt(graphics.mouseY()) : -1;
         this.updateHoveredRow(hoveredIndex);
 
         if (this.entries.isEmpty()) {
@@ -169,7 +169,7 @@ public class ScrollListWidget<T> extends AbstractWidget {
         graphics.disableScissor();
 
         if (this.maxOffset() > 0) {
-            this.extractScrollbar(graphics, right, top, bottom, scroll, mouseX, mouseY);
+            this.extractScrollbar(graphics, right, top, bottom, scroll, graphics.mouseX(), graphics.mouseY());
         }
     }
 
@@ -281,7 +281,7 @@ public class ScrollListWidget<T> extends AbstractWidget {
         }
 
         int next = this.focusedRow < 0 ? 0 : this.focusedRow + delta;
-        this.focusedRow = Mth.clamp(next, 0, this.entries.size() - 1);
+        this.focusedRow = Math.clamp(next, 0, this.entries.size() - 1);
         this.revealRow(this.focusedRow);
     }
 
@@ -320,6 +320,6 @@ public class ScrollListWidget<T> extends AbstractWidget {
     }
 
     private float clamp(float value) {
-        return Mth.clamp(value, 0.0F, this.maxOffset());
+        return Math.clamp(value, 0.0F, this.maxOffset());
     }
 }

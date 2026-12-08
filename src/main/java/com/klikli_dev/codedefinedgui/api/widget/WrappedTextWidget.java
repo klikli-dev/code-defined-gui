@@ -90,7 +90,7 @@ public class WrappedTextWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         Font font = Minecraft.getInstance().font;
         Component current = this.text.get();
         if (!Objects.equals(current, this.wrappedFor)) {
@@ -125,7 +125,7 @@ public class WrappedTextWidget extends AbstractWidget {
             result.add(font.split(parts.get(i), width).getFirst());
         }
 
-        String last = parts.get(maxLines - 1).getString();
+        String last = parts.get(maxLines - 1).getString(FormattedText.DEFAULT_MAX_ITERATION);
         int ellipsisWidth = font.width(ELLIPSIS);
         result.add(font.split(Component.literal(font.plainSubstrByWidth(last, width - ellipsisWidth) + ELLIPSIS), width).getFirst());
         return result;

@@ -32,7 +32,7 @@ public class FilterIndicatorWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         GuiSprite texture = this.on ? this.onSprite : this.offSprite;
         texture.extractRenderState(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight());
     }
