@@ -101,10 +101,18 @@ configurations {
 }
 
 dependencies {
-    //Jei
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    //Jei (pending 26.4 release)
+//    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+//    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+//    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    exclude '**/internal/integration/jei/**'
+}
+
+tasks.named('sourcesJar', Jar) {
+    exclude '**/internal/integration/jei/**'
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
