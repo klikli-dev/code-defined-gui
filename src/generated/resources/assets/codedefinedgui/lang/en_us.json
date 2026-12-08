@@ -5,6 +5,7 @@
   "codedefinedgui.filter.attribute.add_inverted": "Add Inverted Rule",
   "codedefinedgui.filter.attribute.add_inverted.tooltip": "Add opposite attribute to list",
   "codedefinedgui.filter.attribute.added_by": "Added by %s",
+  "codedefinedgui.filter.attribute.available": "Available",
   "codedefinedgui.filter.attribute.has_enchantment": "Has enchantment %s",
   "codedefinedgui.filter.attribute.has_fluid": "Contains %s",
   "codedefinedgui.filter.attribute.has_name": "Named \"%s\"",
@@ -19,10 +20,8 @@
   "codedefinedgui.filter.attribute.mode.match_any": "Match Any",
   "codedefinedgui.filter.attribute.mode.match_any.tooltip": "Allow-List (Any)",
   "codedefinedgui.filter.attribute.mode.match_any.tooltip.shift": "Items pass if they have ANY of the selected attributes.",
-  "codedefinedgui.filter.attribute.available": "Available Attributes",
   "codedefinedgui.filter.attribute.no_reference": "Add a reference item",
   "codedefinedgui.filter.attribute.no_rules": "No rules selected",
-  "codedefinedgui.filter.attribute.scroll_to_select": "Scroll to select",
   "codedefinedgui.filter.attribute.standard.badly_damaged": "Badly Damaged",
   "codedefinedgui.filter.attribute.standard.blastable": "Blastable",
   "codedefinedgui.filter.attribute.standard.compostable": "Compostable",
@@ -58,8 +57,8 @@
   "codedefinedgui.filter.list.summary.mode": "Mode: %s",
   "codedefinedgui.filter.list.summary.respect_data": "Matches item components",
   "codedefinedgui.filter.summary.more": "...and %s more",
-  "codedefinedgui.tooltip.show_extended": "§6[§dshift §7show more§6]",
   "item.codedefinedgui.attribute_filter": "Attribute Filter",
   "item.codedefinedgui.list_filter": "List Filter",
-  "itemGroup.codedefinedgui": "Code Defined GUI"
+  "itemGroup.codedefinedgui": "Code Defined GUI",
+  "tooltip.codedefinedgui.show_extended": "§6[§dshift §7show more§6]"
 }
