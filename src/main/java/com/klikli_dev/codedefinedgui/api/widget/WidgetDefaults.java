@@ -35,7 +35,7 @@ public final class WidgetDefaults {
      * Plays the vanilla button click. Used by the clickable widgets of this package, so they all sound the same.
      */
     public static void playClickSound() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 }
 

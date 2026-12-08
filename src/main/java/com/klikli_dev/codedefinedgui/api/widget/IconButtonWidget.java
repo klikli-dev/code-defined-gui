@@ -62,9 +62,9 @@ public class IconButtonWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         this.refreshTooltip();
-        this.backgroundSprite(mouseX, mouseY).extractRenderState(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight());
+        this.backgroundSprite(graphics.mouseX(), graphics.mouseY()).extractRenderState(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight());
         int iconX = this.getX() + (this.getWidth() - this.icon.width()) / 2;
         int iconY = this.getY() + (this.getHeight() - this.icon.height()) / 2;
         this.icon.extractRenderState(graphics, iconX, iconY, this.icon.width(), this.icon.height());

@@ -81,7 +81,7 @@ public abstract class AbstractFilterScreen<M extends FilterMenu> extends Abstrac
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
     }
 
     @Override

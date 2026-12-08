@@ -23,8 +23,8 @@ public class CodeDefinedGuiClient {
     private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(CodeDefinedGui.MODID);
 
     static {
-        MENU_SCREENS.registerScreen(MenuTypesRegistry.LIST_FILTER, ListFilterScreen::new);
-        MENU_SCREENS.registerScreen(MenuTypesRegistry.ATTRIBUTE_FILTER, AttributeFilterScreen::new);
+        MENU_SCREENS.registerScreen(MenuTypesRegistry.LIST_FILTER, ListFilterScreen<ListFilterMenu>::new);
+        MENU_SCREENS.registerScreen(MenuTypesRegistry.ATTRIBUTE_FILTER, AttributeFilterScreen<AttributeFilterMenu>::new);
     }
 
     public CodeDefinedGuiClient(IEventBus modEventBus, ModContainer container) {

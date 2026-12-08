@@ -105,7 +105,7 @@ public class TabButtonWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         GuiSprite sprite;
         if (this.selected) {
             sprite = this.style.onSprite(BuiltinGuiParts.TAB, GuiSprites.TAB_SELECTED);

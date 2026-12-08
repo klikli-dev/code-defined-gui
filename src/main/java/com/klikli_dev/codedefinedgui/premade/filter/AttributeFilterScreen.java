@@ -123,17 +123,15 @@ public class AttributeFilterScreen<M extends AttributeFilterMenu> extends Abstra
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         if (this.summaryWidget != null && this.summaryWidget.isHovered() && this.minecraft != null && this.minecraft.player != null) {
             List<Component> tooltip = new ArrayList<>(this.menu.summary(this.minecraft.player.registryAccess()));
             if (tooltip.isEmpty()) {
                 tooltip.add(Component.translatable(FilterTranslationKeys.Attribute.NO_RULES));
             }
-            graphics.setComponentTooltipForNextFrame(this.font, tooltip, mouseX, mouseY);
-            return;
+            graphics.setComponentTooltipForNextFrame(this.font, tooltip, graphics.mouseX(), graphics.mouseY());
         }
-
-        super.extractTooltip(graphics, mouseX, mouseY);
     }
 
     private List<AttributeCandidate> candidates() {
