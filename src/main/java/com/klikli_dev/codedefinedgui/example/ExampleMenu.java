@@ -32,8 +32,8 @@ public class ExampleMenu extends AbstractContainerMenu implements LayoutMenuView
 
     @Override
     public void registerBindings(MenuBindingRegistry registry) {
-        registry.bind("main.input", ctx -> this.addSlot(new Slot(new ExampleSlotContainer(), 0, ctx.node().x(), ctx.node().y())));
-        registry.bind("main.output", ctx -> this.addSlot(new Slot(new ExampleSlotContainer(), 1, ctx.node().x(), ctx.node().y())));
+        registry.bind("main.input", ctx -> this.addSlot(new Slot(new ExampleSlotContainer(), 0, ctx.node().x(), ctx.node().y(), Slot.Section.INPUT)));
+        registry.bind("main.output", ctx -> this.addSlot(new Slot(new ExampleSlotContainer(), 1, ctx.node().x(), ctx.node().y(), Slot.Section.RESULT)));
     }
 
     @Override

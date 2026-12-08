@@ -9,8 +9,6 @@ import com.klikli_dev.codedefinedgui.premade.filter.list.ListFilterMenu;
 import com.klikli_dev.codedefinedgui.premade.filter.AttributeFilterScreen;
 import com.klikli_dev.codedefinedgui.premade.filter.ListFilterScreen;
 import com.klikli_dev.codedefinedgui.internal.registry.MenuTypesRegistry;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -18,23 +16,25 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 
 @Mod(value = CodeDefinedGui.MODID, dist = Dist.CLIENT)
 public class CodeDefinedGuiClient {
+    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(CodeDefinedGui.MODID);
+
+    static {
+        MENU_SCREENS.registerScreen(MenuTypesRegistry.LIST_FILTER, ListFilterScreen::new);
+        MENU_SCREENS.registerScreen(MenuTypesRegistry.ATTRIBUTE_FILTER, AttributeFilterScreen::new);
+    }
+
     public CodeDefinedGuiClient(IEventBus modEventBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
+        MENU_SCREENS.register(modEventBus);
         modEventBus.addListener(this::onClientSetupEvent);
-        modEventBus.addListener(this::onRegisterMenuScreensEvent);
     }
 
     void onClientSetupEvent(FMLClientSetupEvent event) {
-    }
-
-    private void onRegisterMenuScreensEvent(RegisterMenuScreensEvent event) {
-        event.register(MenuTypesRegistry.LIST_FILTER.get(), (ListFilterMenu menu, Inventory playerInventory, Component title) -> new ListFilterScreen<>(menu, playerInventory, title));
-        event.register(MenuTypesRegistry.ATTRIBUTE_FILTER.get(), (AttributeFilterMenu menu, Inventory playerInventory, Component title) -> new AttributeFilterScreen<>(menu, playerInventory, title));
     }
 }
 
