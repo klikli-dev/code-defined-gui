@@ -16,11 +16,11 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 @Mod(value = CodeDefinedGui.MODID, dist = Dist.CLIENT)
 public class CodeDefinedGuiClient {
-    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(CodeDefinedGui.MODID);
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(CodeDefinedGui.MODID);
 
     static {
         MENU_SCREENS.registerScreen(MenuTypesRegistry.LIST_FILTER, ListFilterScreen<ListFilterMenu>::new);

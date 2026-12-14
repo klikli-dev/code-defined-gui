@@ -61,7 +61,12 @@ public abstract class FilterItem<S extends FilterState> extends Item {
             serverPlayer.openMenu(new SimpleMenuProvider(
                     (containerId, inventory, menuPlayer) -> this.createMenu(containerId, inventory, hand),
                     stack.getHoverName()
-            ), buffer -> this.writeMenuData(buffer, player, hand, stack));
+            ) {
+                @Override
+                public void writeClientSideData(ServerPlayer menuPlayer, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                    FilterItem.this.writeMenuData(buffer, menuPlayer, hand, stack);
+                }
+            });
         }
 
         return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
