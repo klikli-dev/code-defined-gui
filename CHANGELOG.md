@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-1.17.2] - 2026-12-14
+### :wrench: Chores
+- [`4576bdc`](https://github.com/klikli-dev/code-defined-gui/commit/4576bdc23115dc08597f98ae2f967c1b5af684de) - update NeoForge to 26.4.0.32-beta *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.4-1.17.0] - 2026-12-08
 ### :wrench: Chores
 - [`914d001`](https://github.com/klikli-dev/code-defined-gui/commit/914d001f09185154cb8bb1606830487a205a88e6) - update to Minecraft 26.4 *(PR [#12](https://github.com/klikli-dev/code-defined-gui/pull/12) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -192,3 +197,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-1.16.1]: https://github.com/klikli-dev/code-defined-gui/compare/release/v26.3-1.16.0...release/v26.3-1.16.1
 [release/v26.3-1.17.0]: https://github.com/klikli-dev/code-defined-gui/compare/release/v26.3-1.16.1...release/v26.3-1.17.0
 [release/v26.4-1.17.0]: https://github.com/klikli-dev/code-defined-gui/compare/release/v26.4-0.0.0...release/v26.4-1.17.0
+[release/v26.4-1.17.2]: https://github.com/klikli-dev/code-defined-gui/compare/release/v26.4-1.17.1...release/v26.4-1.17.2
