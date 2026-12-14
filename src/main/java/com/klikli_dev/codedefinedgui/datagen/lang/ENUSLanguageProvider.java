@@ -4,7 +4,6 @@
 
 package com.klikli_dev.codedefinedgui.datagen.lang;
 
-import com.klikli_dev.codedefinedgui.CodeDefinedGui;
 import com.klikli_dev.codedefinedgui.internal.CodeDefinedGuiConstants;
 import com.klikli_dev.codedefinedgui.internal.registry.ItemRegistry;
 import com.klikli_dev.codedefinedgui.premade.filter.core.FilterTranslationKeys;
@@ -13,7 +12,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 
 public class ENUSLanguageProvider extends LanguageProvider {
     public ENUSLanguageProvider(PackOutput output) {
-        super(output, CodeDefinedGui.MODID, "en_us");
+        super(output, "en_us");
     }
 
     @Override

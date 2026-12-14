@@ -4,7 +4,6 @@
 
 package com.klikli_dev.codedefinedgui.datagen.model;
 
-import com.klikli_dev.codedefinedgui.CodeDefinedGui;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.data.PackOutput;
@@ -14,12 +13,7 @@ public class ModelProvider extends net.minecraft.client.data.models.ModelProvide
     private final ItemModelSubProvider itemModels = new ItemModelSubProvider();
 
     public ModelProvider(PackOutput packOutput) {
-        super(packOutput, CodeDefinedGui.MODID);
-    }
-
-    @Override
-    public @NonNull String getName() {
-        return "Model Definitions - " + CodeDefinedGui.MODID;
+        super(packOutput);
     }
 
     @Override
